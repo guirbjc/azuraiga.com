@@ -25,11 +25,11 @@ const gg=$('#gg');for(let r=0;r<4;r++)for(let c=0;c<6;c++){const s=document.crea
    src = fichier audio, à déposer dans assets/audios/ (mp3). lab = couleur de l’étiquette du vinyle. vspin = vitesse de rotation (en s).
    date = date de sortie (AAAA-MM-JJ) : la chanson la plus récente s’affiche en premier, et c’est elle qui est chargée dans le lecteur. */
 const TRACKS=[
- {title:'Azur Carmin',sub:'Instrumentale',src:'assets/audios/Azur Carmin.wav',date:'2026-12-01',lab:'#F4D8CD',vspin:'7s'},
+ {title:'Sable du Soir',sub:'Instrumentale',src:'assets/audios/Sable du Soir.wav',date:'2026-04-05',lab:'#E86A6A',vspin:'8s'},
+ {title:'Disco Blues',sub:'Instrumentale',src:'assets/audios/Disco Blues.wav',date:'2026-05-20',lab:'#B77FF0',vspin:'6s'},
+ {title:'Azur Carmin',sub:'Instrumentale',src:'assets/audios/Azur Carmin.wav',date:'2026-06-01',lab:'#F4D8CD',vspin:'7s'},
+ {title:'Fièvre Minuit',sub:'Instrumentale',src:'assets/audios/Fièvre Minuit.wav',date:'2026-09-10',lab:'#7FD8C8',vspin:'10s'},
  {title:'Choux Acide',sub:'Instrumentale',src:'assets/audios/Choux Acide.wav',date:'2026-10-15',lab:'#E8B24A',vspin:'9s'},
- {title:'Disco Blues',sub:'Instrumentale',src:'assets/audios/Disco Blues.wav',date:'2026-08-20',lab:'#B77FF0',vspin:'6s'},
- {title:'Fièvre Minuit',sub:'Instrumentale',src:'assets/audios/Fièvre Minuit.wav',date:'2026-06-10',lab:'#7FD8C8',vspin:'11s'},
- {title:'Sable du Soir',sub:'Instrumentale',src:'assets/audios/Sable du Soir.wav',wav:'2026-04-05',lab:'#E86A6A',vspin:'8s'},
  // ,{title:'Titre suivant',sub:'Sous-titre',src:'assets/audios/nom.mp3',date:'2027-01-15',lab:'#F4D8CD',vspin:'7s'}
 ];
 /* tri : la plus récente d’abord (les titres sans date passent en dernier) */
