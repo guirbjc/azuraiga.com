@@ -49,7 +49,7 @@ section{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px);border-top:1px solid 
 .collection .art{display:grid;place-items:center;padding:28px;position:relative}
 .collection .info{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px;align-items:flex-start}
 .collection h3{font-size:clamp(2rem,4.4vw,3.4rem)}.collection p{margin:0;max-width:40ch}
-.spin{animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spinr 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{rotate:360deg}}
 #univers{padding:0;overflow:hidden}
 .word{display:flex;align-items:center;justify-content:center;gap:.22em;font:400 clamp(3.6rem,15vw,12rem)/1.1 "Bagel Fat One",Figtree,sans-serif;border-bottom:1px solid var(--line);white-space:nowrap;will-change:transform;padding:.06em 0}
 .word:last-child{border:0}.word .m{height:.95em;width:auto}.word .m{transition:scale .4s var(--ease)}.word:hover .m{scale:1.25}
@@ -70,9 +70,9 @@ footer{text-align:center}
 .fcols{justify-content:center;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-a.collection{text-decoration:none;cursor:pointer}.collection .art .m{transition:transform .6s var(--ease)}.collection:hover .art .m{transform:scale(1.06)}.collection:hover .btn{background:var(--fg);color:var(--bg)}
+a.collection{text-decoration:none;cursor:pointer}.collection .art .m{transition:scale .6s var(--ease)}.collection:hover .art .m{scale:1.06}.collection:hover .btn{background:var(--fg);color:var(--bg)}
 .js .rv{opacity:0;translate:0 44px;transition:opacity .9s var(--ease) var(--d,0s),translate .9s var(--ease) var(--d,0s)}.js .rv.in{opacity:1;translate:none}
-.sx p{max-width:46ch;color:var(--soft)}.sx-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center;max-width:1200px;margin:0 auto}
+.sx{overflow-x:hidden;overflow-x:clip}.sx p{max-width:46ch;color:var(--soft)}.sx-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center;max-width:1200px;margin:0 auto}
 .sun{position:relative;width:min(88vw,560px);aspect-ratio:1;margin:0 auto;cursor:pointer}
 .sun-m{position:absolute;left:8%;top:8%;width:84%;clip-path:circle(0% at 50% 50%);transition:clip-path 2.4s var(--ease)}.sun.in .sun-m{clip-path:circle(75% at 50% 50%)}
 .ring{position:absolute;inset:0;border:1.5px solid var(--creme);border-radius:50%;opacity:0;animation:ringp 5s ease-out infinite}.r2{animation-delay:2.5s}
