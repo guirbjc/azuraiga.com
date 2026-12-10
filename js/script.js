@@ -9,7 +9,7 @@ function frame(){t=false;const sy=scrollY,vh=innerHeight;
  $$('.word').forEach(w=>{const r=w.getBoundingClientRect(),p=(r.top+r.height/2-vh/2)/vh;w.style.transform=`translateX(${p*w.dataset.dir*-14}vw)`;$$('.m',w).forEach(m=>m.style.rotate=p*60*w.dataset.dir+'deg')});
  const c=$$('.collection');c.forEach((d,i)=>{const n=c[i+1];if(!n)return;const p=Math.min(1,Math.max(0,(vh-n.getBoundingClientRect().top)/(vh-130)));d.style.transform=`scale(${1-.05*p})`});
  /* carrousels : le défilement horizontal suit le scroll vertical de la page */
- $$('.car').forEach(car=>{const tr=$('.track',car),max=tr.scrollWidth-tr.clientWidth;if(max<=0)return;const r=car.getBoundingClientRect();tr.scrollLeft=max*Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.65+r.height)))});
+ $$('.car').forEach(car=>{const tr=$('.track',car),max=tr.scrollWidth-tr.clientWidth;if(max<=0)return;const r=car.getBoundingClientRect(),q=Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.65+r.height)));tr.scrollLeft=max*(car.dataset.dir==='rev'?1-q:q)});
  const s=$('#sun').getBoundingClientRect();$('#sunm').style.rotate=(-(s.top+s.height/2-vh/2)/vh*140)+'deg'}
 const go=()=>{if(!t&&!rm){t=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
@@ -25,12 +25,15 @@ const gg=$('#gg');for(let r=0;r<4;r++)for(let c=0;c<6;c++){const s=document.crea
    src = fichier audio, à déposer dans assets/audios/ (mp3). lab = couleur de l’étiquette du vinyle. vspin = vitesse de rotation (en s).
    date = date de sortie (AAAA-MM-JJ) : la chanson la plus récente s’affiche en premier, et c’est elle qui est chargée dans le lecteur. */
 const TRACKS=[
+// Ligne 1
  {title:'Sable du Soir',sub:'Instrumentale',src:'assets/audios/Sable du Soir.wav',date:'2026-04-05',lab:'#E86A6A',vspin:'8s'},
  {title:'Disco Blues',sub:'Instrumentale',src:'assets/audios/Disco Blues.wav',date:'2026-05-20',lab:'#B77FF0',vspin:'6s'},
  {title:'Azur Carmin',sub:'Instrumentale',src:'assets/audios/Azur Carmin.wav',date:'2026-06-01',lab:'#F4D8CD',vspin:'7s'},
  {title:'Fièvre Minuit',sub:'Instrumentale',src:'assets/audios/Fièvre Minuit.wav',date:'2026-09-10',lab:'#7FD8C8',vspin:'10s'},
  {title:'Choux Acide',sub:'Instrumentale',src:'assets/audios/Choux Acide.wav',date:'2026-10-15',lab:'#E8B24A',vspin:'9s'},
- // ,{title:'Titre suivant',sub:'Sous-titre',src:'assets/audios/nom.mp3',date:'2027-01-15',lab:'#F4D8CD',vspin:'7s'}
+ // {title:'Titre suivant',sub:'Sous-titre',src:'assets/audios/nom.mp3',date:'2027-01-15',lab:'#F4D8CD',vspin:'7s'},
+//  Ligne 2
+ // {title:'Choux Acide',sub:'Instrumentale',src:'assets/audios/Choux Acide.wav',date:'2026-10-15',lab:'#E8B24A',vspin:'9s',row:2},
 ];
 /* tri : la plus récente d’abord (les titres sans date passent en dernier) */
 TRACKS.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -39,16 +42,18 @@ const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(
 const eq=$('#eq');for(let i=0;i<32;i++){const b=document.createElement('i');b.style.cssText=`--d:${(Math.random()*-1).toFixed(2)}s;--s:${(.7+Math.random()*.9).toFixed(2)}s`;eq.append(b)}
 $('#pl').innerHTML=TRACKS.map((k,i)=>`<li><button data-i="${i}"><span>${k.title}</span><small>${k.sub}</small></button></li>`).join('');
 /* cartes titres du carrousel */
-$('#trktrack').innerHTML=TRACKS.map((k,i)=>`<button class="tcard rv" data-i="${i}" style="--lab:${k.lab};--d:${i*.4}s" aria-label="Écouter ${k.title}"><span class="top"><span class="mini" aria-hidden="true"><i></i></span><span><b>${k.title}</b><br><small>${k.sub}</small></span></span><small style="opacity:.6">Écouter →</small></button>`).join('');
-$('#trktrack').onclick=e=>{const b=e.target.closest('.tcard');if(b)load(+b.dataset.i,true)};
-$$('#trktrack .rv').forEach(e=>io.observe(e));
+const tcard=(k,i)=>`<button class="tcard rv" data-i="${i}" style="--lab:${k.lab};--d:${i*.4}s" aria-label="Écouter ${k.title}"><span class="top"><span class="mini" aria-hidden="true"><i></i></span><span><b>${k.title}</b><br><small>${k.sub}</small></span></span><small style="opacity:.6">Écouter →</small></button>`;
+/* ligne 1 : titres sans "row" (ou row:1) ; ligne 2, qui défile dans l’autre sens : titres avec row:2. Une ligne vide est masquée. */
+[['#trktrack','#trk-car',1],['#trktrack2','#trk-car2',2]].forEach(([t,c,n])=>{const el=$(t);if(!el)return;const own=TRACKS.map((k,i)=>[k,i]).filter(([k])=>((k.row===2&&$('#trktrack2'))?2:1)===n);el.innerHTML=own.map(([k,i])=>tcard(k,i)).join('');$(c).hidden=!own.length});
+document.addEventListener('click',e=>{const b=e.target.closest('.tcard');if(b)load(+b.dataset.i,true)});
+$$('.tcard.rv').forEach(e=>io.observe(e));
 function load(i,play){ti=(i+TRACKS.length)%TRACKS.length;const k=TRACKS[ti];$('#ptitle').textContent=k.title;$('#psub').textContent=k.sub;
  /* le vinyle change avec chaque titre : couleur d’étiquette + vitesse de rotation */
  const disc=$('.discw',mu);disc.classList.remove('swap');void disc.offsetWidth;disc.classList.add('swap');
  mu.style.setProperty('--lab',k.lab||'');mu.style.setProperty('--vspin',k.vspin||'7s');
  if(k.src){au.src=k.src}else{au.removeAttribute('src');au.load()}
  $$('#pl button').forEach((b,j)=>b.setAttribute('aria-current',j===ti));
- $$('#trktrack .tcard').forEach((b,j)=>b.setAttribute('aria-current',j===ti));
+ $$('.tcard').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===ti));
  $('#pmsg').textContent=k.src?'':'Le fichier audio de ce titre sera ajouté bientôt.';
  $('#seek').value=0;$('#cur').textContent='0:00';$('#dur').textContent='0:00';if(play&&k.src)au.play().catch(()=>{})}
 $('#pp').onclick=()=>{if(!TRACKS[ti].src){$('#pmsg').textContent='Le fichier audio de ce titre sera ajouté bientôt.';return}au.paused?au.play():au.pause()};
@@ -62,7 +67,7 @@ au.ontimeupdate=()=>{$('#cur').textContent=fmt(au.currentTime);if(au.duration)$(
 $('#seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
 $('#vol').oninput=e=>au.volume=e.target.value/100;au.volume=.8;
 load(0,false);
-$('#news').onsubmit=e=>{e.preventDefault();$('#nmsg').textContent='Merci, vous êtes sur la liste.';e.target.reset()};
+$('#news')&&($('#news').onsubmit=e=>{e.preventDefault();$('#nmsg').textContent='Merci, vous êtes sur la liste.';e.target.reset()});
 /* BOUTIQUE ET MUR D’AIGA (désactivés) : scripts du mur de polaroïds et du panier
 // mur de polaroïds
 const wall=$('#wall'),pols=$$('.pol');let seen=false;

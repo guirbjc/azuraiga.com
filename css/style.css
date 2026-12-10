@@ -2,7 +2,7 @@
    Les visuels existent en deux versions (assets/images/*-creme.png et *-azur.png) : la version azur
    est utilisée automatiquement dans les blocs dont le style contient --fg:var(--azur). Fonctionne sans serveur. */
 :root{--azur:#0038A8;--creme:#F4D8CD;--soft:rgba(244,216,205,.76);--line:rgba(244,216,205,.3);--ease:cubic-bezier(.2,.8,.2,1);
---palm:url(../assets/images/palmier-creme.png);--palm-az:url(../assets/images/palmier-azur.png);--logo:url(../assets/images/logo-azur-aiga-creme.png);--logo-az:url(../assets/images/logo-azur-aiga-azur.png);--sigil:url(../assets/images/sigil-soleil-aiga-creme.png);--sigil-az:url(../assets/images/sigil-soleil-aiga-azur.png);--title:url(../assets/images/titre-tournecreme.png);--title-az:url(../assets/images/titre-tournazur.png);--glyph:url(../assets/images/glyphes-languaiga-creme.png);--glyph-az:url(../assets/images/glyphes-languaiga-azur.png);--wave:url(../assets/images/vagues-creme.png);--wave-az:url(../assets/images/vagues-azur.png);
+--palm:url(../assets/images/palmier-creme.png);--palm-az:url(../assets/images/palmier-azur.png);--logo:url(../assets/images/logo-azur-aiga-creme.png);--logo-az:url(../assets/images/logo-azur-aiga-azur.png);--siguil:url(../assets/images/siguil-soleil-aiga-creme.png);--siguil-az:url(../assets/images/siguil-soleil-aiga-azur.png);--title:url(../assets/images/titre-tournecreme.svg);--title-az:url(../assets/images/titre-tournazur.svg);--glyph:url(../assets/images/glyphes-languaiga-creme.png);--glyph-az:url(../assets/images/glyphes-languaiga-azur.png);--wave:url(../assets/images/vagues-creme.png);--wave-az:url(../assets/images/vagues-azur.png);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--azur:#0038A8;--creme:#F4D8CD}}
 :root[data-theme="dark"]{--azur:#0038A8;--creme:#F4D8CD}
@@ -15,8 +15,8 @@ a{color:inherit}
 h1,h2,h3,.big{font:400 1em/1 "Bagel Fat One",Figtree,system-ui,sans-serif;margin:0}
 .m{display:block;background:var(--img) center/contain no-repeat}
 [style*="--fg:var(--azur)"] .m,[style*="--fg: var(--azur)"] .m,.m[style*="--fg:var(--azur)"],.m[style*="--fg: var(--azur)"]{background-image:var(--img-az)}
-.palm{--img:var(--palm);--img-az:var(--palm-az);aspect-ratio:837/1370}.logo{--img:var(--logo);--img-az:var(--logo-az);aspect-ratio:1000/853}.sigil{--img:var(--sigil);--img-az:var(--sigil-az);aspect-ratio:926/927}
-.title{--img:var(--title);--img-az:var(--title-az);aspect-ratio:745/103}.glyph{--img:var(--glyph);--img-az:var(--glyph-az);aspect-ratio:860/534}.wave{--img:var(--wave);--img-az:var(--wave-az);aspect-ratio:1045/87}
+.palm{--img:var(--palm);--img-az:var(--palm-az);aspect-ratio:837/1370}.logo{--img:var(--logo);--img-az:var(--logo-az);aspect-ratio:1000/853}.siguil{--img:var(--siguil);--img-az:var(--siguil-az);aspect-ratio:926/927}
+.title{--img:var(--title);--img-az:var(--title-az);aspect-ratio:1470/1595}.glyph{--img:var(--glyph);--img-az:var(--glyph-az);aspect-ratio:860/534}.wave{--img:var(--wave);--img-az:var(--wave-az);aspect-ratio:1045/87}
 .btn{display:inline-block;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:11px 26px;font:600 1rem Figtree,sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
 .btn:hover{background:var(--fg,var(--creme));color:var(--bg,var(--azur))}
 .bar{background:var(--creme);color:var(--azur);overflow:hidden;white-space:nowrap;font-weight:600;font-size:.9rem;padding:7px 0}
@@ -83,6 +83,7 @@ a.collection{text-decoration:none;cursor:pointer}.collection .art .m{transition:
 .fr{width:clamp(150px,22vw,250px);background:var(--creme);color:var(--azur);padding:9px 9px 6px;border-radius:6px;box-shadow:0 14px 30px rgba(0,10,60,.35);rotate:var(--r,0deg);transition:rotate .5s var(--ease),scale .5s var(--ease)}
 .fr:hover{rotate:0deg;scale:1.07}.fr .ph{aspect-ratio:1;display:grid;place-items:center;background:var(--bg)}.fr .ph .m{width:64%}
 .fr span{display:block;text-align:center;font-weight:600;font-size:.9rem;padding-top:6px}
+.fr .ph img{display:block;width:100%;height:100%;object-fit:cover}
 .gwrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start;max-width:1200px;margin:0 auto}
 .gg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .gc{--img:var(--glyph);--img-az:var(--glyph-az);aspect-ratio:143/133;background-size:600% 400%;background-position:calc(var(--c)*20%) calc(var(--r)*33.3333%);animation:gp 5s ease-in-out infinite;animation-delay:calc((var(--c) + var(--r))*.2s);transition:scale .3s var(--ease),rotate .3s var(--ease)}
