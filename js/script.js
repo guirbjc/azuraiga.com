@@ -30,7 +30,7 @@ const TRACKS=[
  {title:'Disco Blues',sub:'Instrumentale',src:'assets/audios/Disco Blues.wav',date:'2026-05-20',lab:'#B77FF0',vspin:'6s'},
  {title:'Azur Carmin',sub:'Instrumentale',src:'assets/audios/Azur Carmin.wav',date:'2026-06-01',lab:'#F4D8CD',vspin:'7s'},
  {title:'Fièvre Minuit',sub:'Instrumentale',src:'assets/audios/Fièvre Minuit.wav',date:'2026-09-10',lab:'#7FD8C8',vspin:'10s'},
- {title:'Choux Acide',sub:'Instrumentale',src:'assets/audios/Choux Acide.wav',date:'2026-10-15',lab:'#E8B24A',vspin:'9s'},
+ {title:'Choux Acidulé',sub:'Instrumentale',src:'assets/audios/Choux Acide.wav',date:'2026-10-15',lab:'#E8B24A',vspin:'9s'},
  // {title:'Titre suivant',sub:'Sous-titre',src:'assets/audios/nom.mp3',date:'2027-01-15',lab:'#F4D8CD',vspin:'7s'},
 //  Ligne 2
  // {title:'Choux Acide',sub:'Instrumentale',src:'assets/audios/Choux Acide.wav',date:'2026-10-15',lab:'#E8B24A',vspin:'9s',row:2},
