@@ -67,7 +67,24 @@ au.ontimeupdate=()=>{$('#cur').textContent=fmt(au.currentTime);if(au.duration)$(
 $('#seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
 $('#vol').oninput=e=>au.volume=e.target.value/100;au.volume=.8;
 load(0,false);
-$('#news')&&($('#news').onsubmit=e=>{e.preventDefault();$('#nmsg').textContent='Merci, vous êtes sur la liste.';e.target.reset()});
+au.onerror=()=>{if(au.getAttribute('src'))$('#pmsg').textContent='Fichier audio introuvable : '+TRACKS[ti].src};
+au.onplay=()=>state(true);au.onpause=()=>state(false);au.onended=()=>{state(false);if(TRACKS.length>1)load(ti+1,true)};
+au.onloadedmetadata=()=>$('#dur').textContent=fmt(au.duration);
+au.ontimeupdate=()=>{$('#cur').textContent=fmt(au.currentTime);if(au.duration)$('#seek').value=au.currentTime/au.duration*1000};
+$('#seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
+$('#vol').oninput=e=>au.volume=e.target.value/100;au.volume=.8;
+load(0,false);
+/* barres de fréquence réactives à la musique (Web Audio) : uniquement via http(s) ; en double-clic (file://) l’animation CSS reste en place */
+const bars=[...eq.children];let ac,an,fd,raf;
+function initViz(){if(ac||rm||!/^https?:$/.test(location.protocol))return;
+ try{ac=new(window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(au);an=ac.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.85;src.connect(an);an.connect(ac.destination);fd=new Uint8Array(an.frequencyBinCount);eq.classList.add('live')}catch(e){ac=null}}
+function viz(){if(!ac||au.paused)return;
+ an.getByteFrequencyData(fd);
+ bars.forEach((b,i)=>{const a=Math.round(Math.pow(110,i/bars.length)),z=Math.max(a+1,Math.round(Math.pow(110,(i+1)/bars.length)));let m=0;for(let k=a;k<z;k++)m=Math.max(m,fd[k]);b.style.scale='1 '+Math.min(1,Math.max(.06,Math.pow(m/255,1.4)*(1+i/bars.length*.9)))});
+ raf=requestAnimationFrame(viz)}
+au.addEventListener('play',()=>{initViz();if(ac){ac.resume();cancelAnimationFrame(raf);viz()}});
+['pause','ended'].forEach(ev=>au.addEventListener(ev,()=>{cancelAnimationFrame(raf);bars.forEach(b=>b.style.scale='')}));
+if($('#news'))$('#news').onsubmit=e=>{e.preventDefault();$('#nmsg').textContent='Merci, vous êtes sur la liste.';e.target.reset()};
 /* BOUTIQUE ET MUR D’AIGA (désactivés) : scripts du mur de polaroïds et du panier
 // mur de polaroïds
 const wall=$('#wall'),pols=$$('.pol');let seen=false;
