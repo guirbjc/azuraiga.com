@@ -45,7 +45,7 @@ nav li{position:relative}nav a{text-decoration:none;padding:6px 0;border-bottom:
 section{padding:clamp(64px,9vw,120px) clamp(16px,4vw,48px);border-top:1px solid var(--line)}
 .sec-h{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:clamp(28px,5vw,60px)}
 #collections{padding-bottom:16vh}
-.collection{position:sticky;top:calc(100px + var(--i)*18px);min-height:min(70svh,580px);margin-bottom:12vh;border-radius:28px;background:var(--bg);color:var(--fg);border:1.5px solid var(--creme);display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.collection{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,70px) + 30px + var(--i)*18px);min-height:min(70svh,580px);margin-bottom:12vh;border-radius:28px;background:var(--bg);color:var(--fg);border:1.5px solid var(--creme);display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;transform-origin:50% 0;will-change:transform}
 .collection .art{display:grid;place-items:center;padding:28px;position:relative}
 .collection .info{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px;align-items:flex-start}
 .collection h3{font-size:clamp(2rem,4.4vw,3.4rem)}.collection p{margin:0;max-width:40ch}
