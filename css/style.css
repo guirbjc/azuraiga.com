@@ -129,7 +129,7 @@ input[type=range]{width:100%;accent-color:var(--creme)}.tm{display:flex;justify-
 /* ---------- Ancres : écart voulu entre le header et le titre de la section (modifier --anchor-gap) ---------- */
 :root{--anchor-gap:60px}
 section[id]:not(#univers):not(#accueil){scroll-margin-top:calc(var(--anchor-gap) - clamp(64px,9vw,120px))}
-#accueil{scroll-margin-top:-400px}
+#accueil{scroll-margin-top:-325px}
 
 /* ---------- BOUTIQUE ET MUR D’AIGA (désactivés, à réactiver plus tard) ----------
 #open{background:none;border:0;color:inherit;font:600 1rem Figtree,sans-serif;cursor:pointer;padding:6px 0}
