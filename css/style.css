@@ -161,3 +161,8 @@ body.open #cart{transform:none;visibility:visible}body.open #ov{opacity:1;pointe
 @media (max-width:760px){.gband{--h:150px}}
 /* Carrousels : défilement piloté par le scroll de la page (voir script.js) ; à la main si les animations sont réduites */
 @media (prefers-reduced-motion:reduce){.track{overflow-x:auto}}
+
+/* ---------- Effet de vague sur les titres (lettres) ---------- */
+.wvl{display:inline-block;white-space:nowrap}.wvc{display:inline-block}
+.wave-on .wvc{animation:wavy .9s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes wavy{0%,100%{translate:0 0}35%{translate:0 -.24em}70%{translate:0 .06em}}

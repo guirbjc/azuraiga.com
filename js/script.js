@@ -67,6 +67,16 @@ au.ontimeupdate=()=>{$('#cur').textContent=fmt(au.currentTime);if(au.duration)$(
 $('#seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
 $('#vol').oninput=e=>au.volume=e.target.value/100;au.volume=.8;
 load(0,false);
+/* effet de vague sur les titres : chaque lettre monte puis retombe, l’une après l’autre.
+   Se déclenche quand le titre apparaît à l’écran, et au survol (pour les titres des cards : au survol de la card). */
+if(!rm)$$('.sec-h,.collection h3').forEach(h=>{
+ const txt=h.textContent;h.setAttribute('aria-label',txt);h.textContent='';let n=0;
+ txt.split(' ').forEach((w,k,a)=>{const wd=document.createElement('span');wd.className='wvl';wd.setAttribute('aria-hidden','true');
+  [...w].forEach(ch=>{const s=document.createElement('span');s.className='wvc';s.style.setProperty('--i',n++);s.textContent=ch;wd.append(s)});
+  h.append(wd);if(k<a.length-1)h.append(' ')});
+ const play=()=>{h.classList.remove('wave-on');void h.offsetWidth;h.classList.add('wave-on')};
+ (h.closest('.collection')||h).addEventListener('mouseenter',play);
+ if(h.classList.contains('sec-h'))new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play();o.disconnect()}},{threshold:.8}).observe(h)});
 au.onerror=()=>{if(au.getAttribute('src'))$('#pmsg').textContent='Fichier audio introuvable : '+TRACKS[ti].src};
 au.onplay=()=>state(true);au.onpause=()=>state(false);au.onended=()=>{state(false);if(TRACKS.length>1)load(ti+1,true)};
 au.onloadedmetadata=()=>$('#dur').textContent=fmt(au.duration);
